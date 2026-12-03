@@ -72,6 +72,21 @@
   .links{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:20px;font-size:.95rem}
   footer{border-top:1px solid var(--line);padding:22px 0;font-size:.85rem;color:var(--text-soft)}
   footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  /* friction-limit figure */
+  .fd-canvases{display:grid;grid-template-columns:3fr 2fr;gap:12px}
+  .fd-canvases canvas{width:100%;display:block;border:1px solid var(--line);border-radius:4px;background:var(--bg-soft)}
+  @media(max-width:600px){.fd-canvases{grid-template-columns:1fr}}
+  .fd-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px;font-size:.88rem;color:var(--text-soft)}
+  @media(max-width:700px){.fd-controls{grid-template-columns:1fr}}
+  .fd-controls input[type=range]{width:100%}
+  .fd-controls b{color:var(--text);font-weight:600}
+  .presets{font-size:.82rem}
+  .presets button{background:none;border:none;padding:0;margin-right:10px;font:inherit;color:var(--link);cursor:pointer}
+  .presets button.on{color:var(--text);text-decoration:underline}
+  .fd-readout{margin-top:10px;font-size:.92rem}
+  .fd-readout .ok{color:var(--text)}
+  .fd-readout .slide{color:#E5604A}
+  html[data-theme="light"] .fd-readout .slide{color:#C2412D}
 </style>
 <meta name="darkreader-lock">
 <link rel="stylesheet" href="../assets/theme.css">
@@ -145,6 +160,42 @@
       Extended Kalman Filter that estimates it live while the car is driving, on a
       road that changes surface mid-corner.
     </p>
+
+    <p>
+      The figure below shows the basic limit. Change the speed, the road friction and the
+      curve radius.
+    </p>
+    <figure>
+      <div class="fd-canvases">
+        <canvas id="fd-road" width="480" height="300" aria-label="Top view of a car in a U-turn"></canvas>
+        <canvas id="fd-circle" width="300" height="300" aria-label="Friction circle"></canvas>
+      </div>
+      <div class="fd-controls">
+        <div>
+          Speed: <b id="fd-v-out"></b><br>
+          <input id="fd-v" type="range" min="10" max="120" step="1" value="50">
+        </div>
+        <div>
+          Road friction &mu;: <b id="fd-mu-out"></b><br>
+          <input id="fd-mu" type="range" min="0.1" max="1" step="0.05" value="0.9">
+          <div class="presets">
+            <button type="button" data-mu="0.9">dry</button><button type="button" data-mu="0.5">wet</button><button type="button" data-mu="0.3">snow</button><button type="button" data-mu="0.1">ice</button>
+          </div>
+        </div>
+        <div>
+          Curve radius: <b id="fd-r-out"></b><br>
+          <input id="fd-r" type="range" min="10" max="100" step="1" value="30">
+        </div>
+      </div>
+      <div class="fd-readout">Max speed: <b id="fd-vmax"></b>. <span id="fd-status" class="ok"></span></div>
+      <figcaption>
+        Left: top view. Right: friction circle (lateral acceleration in g). A point mass in a
+        constant-radius turn can use at most &mu;g of lateral acceleration, so the highest
+        speed is v<sub>max</sub> = &radic;(&mu;gR). Above that speed the tightest radius it can
+        hold is v&sup2;/(&mu;g), and it runs wide. Wet, snow and ice values are typical numbers,
+        not measurements. The planner itself uses a dynamic bicycle model, not this point mass.
+      </figcaption>
+    </figure>
 
     <h2>Stage 1 — plan and fix, with known friction</h2>
     <p>
@@ -251,5 +302,6 @@
   </div>
 </footer>
 
+<script src="../assets/friction-demo.js"></script>
 </body>
 </html>

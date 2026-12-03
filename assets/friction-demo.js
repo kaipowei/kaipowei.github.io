@@ -1,4 +1,4 @@
-// Friction-circle demo for the home page.
+// Friction-limit figure for the friction-aware planner page.
 // Point-mass, steady cornering: max sideways accel = mu * g,
 // so max speed in a curve of radius R is sqrt(mu * g * R).
 // If the car is faster, it can only turn with radius v^2 / (mu * g) and runs wide.
@@ -22,7 +22,7 @@
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function css(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
-  var RED = '#E5604A', GREEN = '#3FB96F';
+  var RED = '#E5604A';
 
   var s = 0;          // distance travelled along the path, m
   var aNow = 0;       // sideways accel right now, for the circle plot
@@ -41,9 +41,9 @@
     out.r.textContent = rIn.value + ' m';
     out.vmax.textContent = Math.round(p.vmax * 3.6) + ' km/h';
     var offRoad = p.Reff - p.R > LANE_HALF;
-    out.status.className = 'status ' + (p.slide ? 'slide' : 'ok');
-    out.status.textContent = !p.slide ? 'On the road'
-      : (offRoad ? 'Too fast: runs off the road' : 'Too fast: sliding wide');
+    out.status.className = p.slide ? 'slide' : 'ok';
+    out.status.textContent = !p.slide ? 'Within the friction limit.'
+      : (offRoad ? 'Over the limit: the car leaves the lane.' : 'Over the limit: the car runs wide.');
     presets.forEach(function(b){ b.classList.toggle('on', Math.abs(+b.dataset.mu - p.mu) < 1e-6); });
   }
 
@@ -89,7 +89,7 @@
 
     // car trail
     var straight = (H - oy) / k + 2;
-    var col = p.slide ? RED : GREEN;
+    var col = p.slide ? RED : css('--link');
     c.strokeStyle = col; c.globalAlpha = .55; c.lineWidth = 2;
     c.beginPath();
     for (var d = 0; d <= s; d += Math.max(0.2, p.Reff / 60)){
@@ -128,18 +128,18 @@
     c.beginPath(); c.arc(cx, cy, r, 0, 2 * Math.PI); c.stroke();
     c.fillStyle = css('--text-soft'); c.font = '12px Inter, sans-serif';
     c.fillText('1 g', cx + full * 0.72 + 4, cy - full * 0.72 - 4);
-    c.fillText('grip limit μ g', cx - 40, cy - r - 8 < 12 ? 12 : cy - r - 8);
-    c.fillText('sideways \u2192', cx + 8, cy + 16);
+    c.fillText('\u03bcg', cx + 4, cy - r - 4 < 12 ? 12 : cy - r - 4);
+    c.fillText('lateral', cx + full - 40, cy + 16);
 
     // needed accel in the turn (hollow) and actual accel now (filled)
     var need = p.v * p.v / p.R / G;           // in g
     var needPx = Math.min(need * full, W / 2 - 8);
-    c.strokeStyle = p.slide ? RED : GREEN; c.lineWidth = 2;
+    c.strokeStyle = p.slide ? RED : css('--text-soft'); c.lineWidth = 1.5;
     c.beginPath(); c.arc(cx + needPx, cy, 7, 0, 2 * Math.PI); c.stroke();
-    c.fillStyle = p.slide ? RED : GREEN;
+    c.fillStyle = p.slide ? RED : css('--link');
     c.beginPath(); c.arc(cx + aNow / G * full, cy, 5, 0, 2 * Math.PI); c.fill();
     c.fillStyle = css('--text-soft');
-    c.fillText('needed in turn: ' + need.toFixed(2) + ' g', 10, H - 12);
+    c.fillText('required: ' + need.toFixed(2) + ' g', 10, H - 12);
   }
 
   function frame(t){

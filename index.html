@@ -92,41 +92,6 @@
   main li{margin:4px 0}
   main li strong{color:var(--text);font-weight:600}
 
-  /* ---------- hero ---------- */
-  .lede{font-size:1.05rem;color:var(--text-soft)!important;max-width:640px}
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 18px}
-  .stat{border:1px solid var(--line);border-radius:8px;background:var(--bg-soft);padding:12px 14px}
-  .stat .num{font-size:1.35rem;font-weight:700;letter-spacing:-.01em;line-height:1.25;color:var(--text)}
-  .stat .lbl{font-size:.78rem;color:var(--text-soft);line-height:1.35;margin-top:4px}
-  @media(max-width:900px){.stats{grid-template-columns:1fr 1fr}}
-  .hero-demo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .hero-demo figure{margin:0}
-  .hero-demo video{width:100%;display:block;border:1px solid var(--line);border-radius:6px;aspect-ratio:16/9;object-fit:cover;background:var(--bg-soft)}
-  .hero-demo figcaption{font-size:.8rem;color:var(--text-soft);margin-top:5px}
-  .hero-demo .bad{color:#E5604A;font-weight:600}
-  .hero-demo .good{color:#3FB96F;font-weight:600}
-  @media(max-width:560px){.hero-demo{grid-template-columns:1fr}}
-
-  /* ---------- friction demo ---------- */
-  .demo{border:1px solid var(--line);border-radius:10px;background:var(--bg-soft);padding:16px;margin-top:14px}
-  .demo-canvases{display:grid;grid-template-columns:3fr 2fr;gap:12px}
-  .demo-canvases canvas{width:100%;display:block;border-radius:6px;background:var(--bg)}
-  .demo-canvases .cap{font-size:.78rem;color:var(--text-soft);margin-top:4px;text-align:center}
-  @media(max-width:600px){.demo-canvases{grid-template-columns:1fr}}
-  .demo-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-  @media(max-width:700px){.demo-controls{grid-template-columns:1fr}}
-  .demo-controls label{display:block;font-size:.85rem;color:var(--text-soft)}
-  .demo-controls label b{color:var(--text)}
-  .demo-controls input[type=range]{width:100%;accent-color:var(--link)}
-  .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-  .presets button{font:inherit;font-size:.75rem;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--text-soft);cursor:pointer}
-  .presets button:hover,.presets button.on{color:var(--link);border-color:var(--link)}
-  .demo-readout{margin-top:12px;font-size:.92rem;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-  .demo-readout .status{font-weight:600;padding:2px 10px;border-radius:999px}
-  .demo-readout .status.ok{color:#3FB96F;border:1px solid #3FB96F}
-  .demo-readout .status.slide{color:#E5604A;border:1px solid #E5604A}
-  .demo-note{font-size:.8rem;color:var(--text-soft)!important;margin:10px 0 0!important}
-
   /* ---------- project cards ---------- */
   .cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
   @media(max-width:640px){.cards{grid-template-columns:1fr}}
@@ -185,9 +150,8 @@
     <div class="topbar-right">
       <nav class="topnav">
         <a class="hide-sm" href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a class="hide-sm" href="#demo">Demo</a>
         <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="assets/cv.pdf">CV</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -236,66 +200,77 @@
   <main>
 
     <section id="about">
-      <h1>Vehicle dynamics meets autonomous driving</h1>
-      <p class="lede">
-        MS Robotics student and research assistant at the <a href="https://umich.edu" target="_blank" rel="noopener">University of Michigan</a>.
-        I build planning, control and perception software for self-driving cars, on top of a vehicle-engineering background.
+      <h1>From vehicle dynamics to autonomous driving</h1>
+      <p>
+        MS Robotics student and research assistant at the <a href="https://umich.edu" target="_blank" rel="noopener">University of Michigan</a>
+        (Mobility Transformation Lab, F1TENTH sim-to-real). I came from vehicle engineering: FSAE, FEA, and now
+        planning, perception and manipulation software.
       </p>
-      <div class="stats">
-        <div class="stat"><div class="num">36/36</div><div class="lbl">Friction-aware runs succeed (naive: 22/36)</div></div>
-        <div class="stat"><div class="num">&minus;0.23 &rarr; +0.91</div><div class="lbl">Steering correlation fixed on the MTL race car</div></div>
-        <div class="stat"><div class="num">15</div><div class="lbl">Block tower, ROB 550 robot arm</div></div>
-        <div class="stat"><div class="num">2nd</div><div class="lbl">Formula Student Taiwan 2023</div></div>
-      </div>
-      <div class="hero-demo">
-        <figure>
-          <video src="assets/fap-naive-pure-pursuit.mp4" autoplay loop muted playsinline></video>
-          <figcaption><span class="bad">Naive planner:</span> ignores tire friction, spins out</figcaption>
-        </figure>
-        <figure>
-          <video src="assets/fap-friction-aware-pure-pursuit.mp4" autoplay loop muted playsinline></video>
-          <figcaption><span class="good">Friction-aware planner:</span> stays on the path</figcaption>
-        </figure>
-      </div>
+      <p class="soft">
+        B.S. in <a href="https://ve.ntut.edu.tw/" target="_blank" rel="noopener">Vehicle Engineering</a>, NTUT (GPA 3.61/4.0).
+        Internships at Foxconn's commercial EV division and iPE. Long term: R&amp;D at the intersection of vehicle dynamics and autonomy.
+      </p>
     </section>
 
 
-    <section id="demo">
-      <h2 class="sec">Try it: why friction limits cornering speed</h2>
-      <p class="soft">Tires can only push the car sideways so hard. Drive too fast for the road and the car runs wide.
-        This is the idea behind my <a href="projects/friction-aware-planner.html">friction-aware planner</a>.</p>
-      <div class="demo">
-        <div class="demo-canvases">
-          <div><canvas id="fd-road" width="480" height="300" aria-label="Top view of a car taking a U-turn"></canvas><div class="cap">Top view</div></div>
-          <div><canvas id="fd-circle" width="300" height="300" aria-label="Friction circle"></canvas><div class="cap">Friction circle: sideways grip used</div></div>
-        </div>
-        <div class="demo-controls">
+    <section id="experience">
+      <h2 class="sec">Experience</h2>
+      <ul class="timeline">
+        <li class="now noimg">
           <div>
-            <label>Speed: <b id="fd-v-out"></b></label>
-            <input id="fd-v" type="range" min="10" max="120" step="1" value="50">
+            <div class="when">Sep 2026 to now</div>
+            <h3>Research Assistant, Mobility Transformation Lab, University of Michigan</h3>
+            <p>Co-developing a ROS 2 node that runs a pretrained End2Race GRU policy on a 1/12-scale Jetson race car.
+              Found and fixed LiDAR scan order and steering sign with a Docker rosbag-replay harness
+              (steering-to-open-side correlation &minus;0.23 &rarr; +0.91). PI: Prof. Henry Liu.</p>
           </div>
+        </li>
+        <li class="noimg">
           <div>
-            <label>Road friction &mu;: <b id="fd-mu-out"></b></label>
-            <input id="fd-mu" type="range" min="0.1" max="1" step="0.05" value="0.9">
-            <div class="presets">
-              <button type="button" data-mu="0.9">Dry</button>
-              <button type="button" data-mu="0.5">Wet</button>
-              <button type="button" data-mu="0.3">Snow</button>
-              <button type="button" data-mu="0.1">Ice</button>
-            </div>
+            <div class="when">Aug 2026</div>
+            <h3>M.S. Robotics, University of Michigan</h3>
+            <p>Expected May 2028.</p>
           </div>
+        </li>
+        <li class="noimg">
           <div>
-            <label>Curve radius: <b id="fd-r-out"></b></label>
-            <input id="fd-r" type="range" min="10" max="100" step="1" value="30">
+            <div class="when">Feb 2026</div>
+            <h3>B.S. Vehicle Engineering, National Taipei University of Technology</h3>
+            <p>GPA 3.61/4.0. Vehicle dynamics, automatic control.</p>
           </div>
-        </div>
-        <div class="demo-readout">
-          <span>Max speed <b id="fd-vmax"></b></span>
-          <span class="status ok" id="fd-status">On the road</span>
-        </div>
-        <p class="demo-note">v<sub>max</sub> = &radic;(&mu; g R). Simple point-mass model with steady cornering and no braking.
-          Friction values are typical, not measured. The real project uses a dynamic bicycle model.</p>
-      </div>
+        </li>
+        <li>
+          <div>
+            <div class="when">Jul to Aug 2024</div>
+            <h3>Intern, iPE (Wheels)</h3>
+            <p>Magnesium-alloy wheel R&amp;D for the Porsche GT3RS. Redesigned the production workflow (+16% efficiency).</p>
+          </div>
+          <img src="assets/ipe-wheels-new.png" alt="Magnesium alloy wheels" onerror="this.style.display='none'">
+        </li>
+        <li>
+          <div>
+            <div class="when">Jul to Aug 2023</div>
+            <h3>Vehicle Integration Intern, Foxconn Center of Commercial Electric Vehicles</h3>
+            <p>Cockpit-ergonomics proposals for the electric van Model N (2 adopted), with the ADAS, chassis and human-factors teams
+              (<a href="https://www.youtube.com/watch?v=zvPJuWKjSls" target="_blank" rel="noopener">video</a>).</p>
+          </div>
+          <img src="assets/foxconn-model-n.jpg" alt="Foxconn Model N electric van" onerror="this.style.display='none'">
+        </li>
+        <li class="noimg">
+          <div>
+            <div class="when">Oct 2022 to Jul 2023</div>
+            <h3>Chassis Team Member, Taipei Tech Racing (Formula Student)</h3>
+            <p>Drivetrain and suspension for TTR7. 2nd place at Formula Student Taiwan 2023.</p>
+          </div>
+        </li>
+        <li class="noimg">
+          <div>
+            <div class="when">Jul to Aug 2022</div>
+            <h3>Automotive Repair Apprentice</h3>
+            <p>Where it started: hands-on engine diagnosis and repair.</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
 
@@ -375,67 +350,6 @@
     </section>
 
 
-    <section id="experience">
-      <h2 class="sec">Experience</h2>
-      <ul class="timeline">
-        <li class="now noimg">
-          <div>
-            <div class="when">Sep 2026 to now</div>
-            <h3>Research Assistant, Mobility Transformation Lab, University of Michigan</h3>
-            <p>Co-developing a ROS 2 node that runs a pretrained End2Race GRU policy on a 1/12-scale Jetson race car.
-              Found and fixed LiDAR scan order and steering sign with a Docker rosbag-replay harness
-              (steering-to-open-side correlation &minus;0.23 &rarr; +0.91). PI: Prof. Henry Liu.</p>
-          </div>
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Aug 2026</div>
-            <h3>M.S. Robotics, University of Michigan</h3>
-            <p>Expected May 2028.</p>
-          </div>
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Feb 2026</div>
-            <h3>B.S. Vehicle Engineering, National Taipei University of Technology</h3>
-            <p>GPA 3.61/4.0. Vehicle dynamics, automatic control.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="when">Jul to Aug 2024</div>
-            <h3>Intern, iPE (Wheels)</h3>
-            <p>Magnesium-alloy wheel R&amp;D for the Porsche GT3RS. Redesigned the production workflow (+16% efficiency).</p>
-          </div>
-          <img src="assets/ipe-wheels-new.png" alt="Magnesium alloy wheels" onerror="this.style.display='none'">
-        </li>
-        <li>
-          <div>
-            <div class="when">Jul to Aug 2023</div>
-            <h3>Vehicle Integration Intern, Foxconn Center of Commercial Electric Vehicles</h3>
-            <p>Cockpit-ergonomics proposals for the electric van Model N (2 adopted), with the ADAS, chassis and human-factors teams
-              (<a href="https://www.youtube.com/watch?v=zvPJuWKjSls" target="_blank" rel="noopener">video</a>).</p>
-          </div>
-          <img src="assets/foxconn-model-n.jpg" alt="Foxconn Model N electric van" onerror="this.style.display='none'">
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Oct 2022 to Jul 2023</div>
-            <h3>Chassis Team Member, Taipei Tech Racing (Formula Student)</h3>
-            <p>Drivetrain and suspension for TTR7. 2nd place at Formula Student Taiwan 2023.</p>
-          </div>
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Jul to Aug 2022</div>
-            <h3>Automotive Repair Apprentice</h3>
-            <p>Where it started: hands-on engine diagnosis and repair.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-
     <section id="skills">
       <h2 class="sec">Skills</h2>
       <div class="skill-row"><div class="k">Programming</div><div>Python, C++, CUDA, Git, Pytest, SQL</div></div>
@@ -466,7 +380,6 @@
   </div>
 </footer>
 
-<script src="assets/friction-demo.js"></script>
 <script>
   // Project card videos: play on hover. On touch screens, just autoplay.
   var noHover = window.matchMedia('(hover: none)').matches;
