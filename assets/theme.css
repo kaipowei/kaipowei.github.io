@@ -1,0 +1,30 @@
+/* Light / dark theme switch. Dark is the default (set in each page's :root). */
+html[data-theme="light"]{
+  --bg:#FFFFFF;
+  --bg-soft:#F3F5F8;
+  --text:#1A1F26;
+  --text-soft:#57606A;
+  --line:#D8DEE4;
+  --link:#0969DA;
+  color-scheme:light;
+}
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="light"] .topbar{background:rgba(255,255,255,.92)}
+html[data-theme="light"] .demo-grid .tag.bad{color:#C2412D}
+html[data-theme="light"] .demo-grid .tag.good{color:#1A7F37}
+
+.topbar-right{display:flex;align-items:center;gap:18px}
+.theme-toggle{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;padding:0;border-radius:8px;cursor:pointer;
+  background:none;border:1px solid var(--line);color:var(--text);
+  transition:background-color .18s ease,color .18s ease;
+}
+.theme-toggle:hover{background:var(--bg-soft);color:var(--link)}
+.theme-toggle:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+.theme-toggle svg{width:17px;height:17px}
+/* Show the sun in dark mode (click = go light), the moon in light mode. */
+.theme-toggle .icon-moon{display:none}
+html[data-theme="light"] .theme-toggle .icon-sun{display:none}
+html[data-theme="light"] .theme-toggle .icon-moon{display:block}
+@media(max-width:640px){.topbar-right{gap:12px}.theme-toggle{width:30px;height:30px}}
