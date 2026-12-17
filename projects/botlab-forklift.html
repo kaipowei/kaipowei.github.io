@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROB550 Botlab: Simulator and Sim-to-Real for a Forklift Robot | Kaipo Wei</title>
+<meta name="description" content="A 3D-printed forklift on an MBot that finds crates by AprilTag, picks them up and stacks them, plus a MuJoCo simulator that tested every software version before the real robot. Mechanism, task software and simulation owned end to end. ROB 550 at the University of Michigan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1217;
+    --bg-soft:#151B22;
+    --text:#E9EDF2;
+    --text-soft:#9AA6B4;
+    --line:#262E38;
+    --link:#58A6FF;
+    --sans:'Inter',system-ui,sans-serif;
+    --maxw:760px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:var(--sans);font-size:16.5px;line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--link);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  .topbar{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,18,23,.92);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .site-title{font-weight:600;font-size:16px;color:var(--text)}
+  .site-title:hover{text-decoration:none;color:var(--link)}
+  .back{font-size:14.5px}
+
+  article{padding:52px 0 80px}
+  .meta{font-size:.85rem;color:var(--text-soft);letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px}
+  h1{font-size:2rem;font-weight:700;letter-spacing:-.02em;line-height:1.25;margin-bottom:14px}
+  .lead{color:var(--text-soft);font-size:1.05rem;margin-bottom:8px}
+  h2{font-size:1.3rem;font-weight:700;letter-spacing:-.01em;margin:40px 0 6px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+  h3{font-size:1.05rem;font-weight:600;margin:26px 0 4px}
+  p{margin:12px 0}
+  ul{margin:10px 0 10px 22px;color:var(--text-soft)}
+  li{margin:7px 0}
+  li strong{color:var(--text);font-weight:600}
+  figure{margin:20px 0}
+  figure img, figure video{
+    width:100%;display:block;border:1px solid var(--line);
+    border-radius:4px;background:var(--bg-soft);
+  }
+  figure img.plot{background:#fff}
+  figcaption{font-size:.82rem;color:var(--text-soft);margin-top:7px}
+  .metrics{display:flex;gap:30px;flex-wrap:wrap;margin:18px 0 4px}
+  .metric{max-width:160px}
+  .metric .num{font-size:1.6rem;font-weight:700;letter-spacing:-.01em}
+  .metric .lbl{font-size:.74rem;color:var(--text-soft);letter-spacing:.04em;text-transform:uppercase;line-height:1.4}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .grid2 figure{margin:0}
+  .split{display:grid;grid-template-columns:3fr 2fr;gap:16px;margin:20px 0;align-items:start}
+  .split figure{margin:0}
+  @media(max-width:600px){.grid2,.split{grid-template-columns:1fr}}
+  .pipe{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+  .pipe div{border:1px solid var(--line);border-radius:4px;background:var(--bg-soft);padding:12px 12px 10px;font-size:.86rem;color:var(--text-soft);line-height:1.45}
+  .pipe b{display:block;color:var(--text);font-size:.95rem;margin-bottom:3px}
+  @media(max-width:600px){.pipe{grid-template-columns:1fr 1fr}}
+  .callout{border-left:3px solid var(--link);background:var(--bg-soft);padding:12px 16px;margin:18px 0;border-radius:0 4px 4px 0;color:var(--text-soft)}
+  .callout strong{color:var(--text)}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem}
+  th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--text-soft);font-weight:600;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase}
+  td.n{font-variant-numeric:tabular-nums}
+  .note{font-size:.88rem;color:var(--text-soft)}
+  footer{border-top:1px solid var(--line);padding:22px 0;font-size:.85rem;color:var(--text-soft)}
+  footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+</style>
+<meta name="darkreader-lock">
+<link rel="stylesheet" href="../assets/theme.css">
+<script src="../assets/theme.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="site-title" href="../index.html">Kaipo Wei</a>
+    <div class="topbar-right">
+      <a class="back" href="../index.html#projects">← Back to projects</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to light mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <article>
+    <div class="meta">Project · Simulation, sim-to-real &amp; robot design · ROB 550, University of Michigan</div>
+    <h1>ROB550 Botlab: Sim-First Development and Sim-to-Real for a Forklift Robot</h1>
+    <p class="lead">
+      I built a MuJoCo simulator that runs the real robot software, used it to develop and test an
+      autonomous forklift robot before every real run, and after the competition used two papers on
+      system identification to make it measurably closer to the real robot. Team of 4; I owned the
+      forklift task end to end: the simulator, the task software and the mechanism.
+    </p>
+
+    <div class="metrics">
+      <div class="metric"><div class="num">5.7x</div><div class="lbl">Smaller sim-to-real gap on held-out runs</div></div>
+      <div class="metric"><div class="num">~1,000</div><div class="lbl">Sim runs vs 38 real full runs, final week</div></div>
+      <div class="metric"><div class="num">4/4</div><div class="lbl">Crates stacked in the final, 479 of 600 s</div></div>
+      <div class="metric"><div class="num">0</div><div class="lbl">Failed inserts or stacks on the real robot</div></div>
+    </div>
+
+    <figure>
+      <video src="../assets/botlab-sim-vs-real.mp4" poster="../assets/botlab-sim-vs-real-poster.jpg" controls muted playsinline preload="metadata"></video>
+      <figcaption>
+        The final match next to its simulation, with the improved simulator. Same task code (v21) on
+        both sides. The sim replays the match with the crate poses and camera bias the robot measured,
+        so this is a replay, not a blind prediction. First pair: 89 s in sim, 89 s on the real robot.
+      </figcaption>
+    </figure>
+
+    <h2>1. The simulator</h2>
+    <p>
+      The task: find a green crate by its AprilTag, pick it up with a forklift, stack it on the
+      matching red crate, four pairs in 10 minutes. Robot time was short and every real run cost a
+      battery and a reset, so I built the simulator first and made it run the real software, not a copy.
+    </p>
+    <div class="pipe">
+      <div><b>Real ROS 2 nodes</b>MCL localization and A* navigation run unchanged inside the sim.</div>
+      <div><b>Same task code</b>The high-level forklift program is the one that runs on the robot.</div>
+      <div><b>Fake sensors</b>Lidar, and AprilTag detections with bias and noise like the real camera.</div>
+      <div><b>Parallel</b>Many copies on one laptop: about 115 full runs per hour.</div>
+    </div>
+
+    <h2>2. Sim-first workflow</h2>
+    <p>
+      Every software version (v5 to v21) ran in the simulator before it ran on the robot. Before the
+      match the simulator was calibrated by hand from robot logs, and that was already good enough to
+      change strategy quickly in the last days.
+    </p>
+    <ul>
+      <li><strong>Regression testing before the robot:</strong> about 1,000 sim runs against 38 real runs
+        of the full pipeline in the final week. Robot time went to confirming changes, not to finding them.</li>
+      <li><strong>Strategy, not only bugs:</strong> faster drive speeds, new recovery rules and a set of
+        195 randomized arena layouts were run in sim before the robot saw them.</li>
+      <li><strong>It found a real planner weakness:</strong> after the robot re-measures a crate, the
+        entry point of a neighboring crate can fall inside the A* safety margin, and the planner finds
+        no path (5 of 50 randomized match runs). A fallback to the planned layout map brought this to
+        0 of 50 in sim. Not yet run on the robot.</li>
+    </ul>
+
+    <h2>3. Making the simulator better, with two papers</h2>
+    <p>
+      Hand calibration worked, but it had no number behind it: I could not say how close the
+      simulator was. After the match I read two papers on closing the sim-to-real gap and applied
+      what fit our setup.
+    </p>
+    <ul>
+      <li><strong>Chebotar et al., <a href="https://arxiv.org/abs/1810.05687" target="_blank" rel="noopener">SimOpt</a>
+        (ICRA 2019):</strong> choose simulator parameters so that simulated runs match real runs, then
+        randomize around those values. I followed this method.</li>
+      <li><strong>Kovalev et al., <a href="https://arxiv.org/abs/2508.04696" target="_blank" rel="noopener">differentiable simulation-based system identification</a>
+        (IROS 2025):</strong> fit simulator parameters from logged motion alone, without special test
+        motions. I kept that idea, using only logs we already had. Our simulator runs ROS nodes and
+        cannot be differentiated, so I used a gradient-free search instead of gradients.</li>
+    </ul>
+
+    <div class="pipe">
+      <div><b>1. Split</b>30 real runs: 2/3 to fit, 1/3 held out. Fixed before any result.</div>
+      <div><b>2. Measure</b>From the logs: camera angle error, alignment rounds and failures, turn error.</div>
+      <div><b>3. Fit</b>Search drive lag, odometry scale and camera bias and noise in parallel sims.</div>
+      <div><b>4. Test once</b>Compare with the held-out runs, then randomize around the fit.</div>
+    </div>
+
+    <table>
+      <tr><th>On held-out real runs</th><th>Real</th><th>Hand-calibrated</th><th>Fitted</th></tr>
+      <tr><td>Sim-to-real loss (lower is better)</td><td class="n">0</td><td class="n">7.56</td><td class="n"><b>1.32</b></td></tr>
+      <tr><td>Far-range tag angle error</td><td class="n">2.5&deg;</td><td class="n">6.1&deg;</td><td class="n"><b>2.55&deg;</b></td></tr>
+      <tr><td>Align failures</td><td class="n">0%</td><td class="n">20%</td><td class="n"><b>0%</b></td></tr>
+      <tr><td>Heading error after a turn</td><td class="n">0.7&deg;</td><td class="n">1.6&deg;</td><td class="n"><b>0.8&deg;</b></td></tr>
+    </table>
+
+    <h3>What the comparison found</h3>
+    <ul>
+      <li><strong>Physics errors, not only parameters.</strong> Matching the logs exposed two model
+        errors. The sim fork touched the floor (CAD puts it 3 mm above), so the sim failed inserts the
+        real robot never failed: an offline insert test went from 0 of 75 to 75 of 75. The sim drive was
+        also too weak to push a crate aside the way the real robot does.</li>
+      <li><strong>Domain randomization:</strong> with parameters randomized around the fit, the final's
+        layout completes 45 of 50 times in sim.</li>
+      <li><strong>What did not improve:</strong> replaying the final itself, the hand-calibrated values
+        were closer on 3 of 4 measures. The camera was worse on match day (far-range angle error 4.75&deg;
+        vs 2.3&deg; on practice days), and a fit to practice days does not follow that. My takeaway:
+        system identification makes the sim match the days it saw; domain randomization is what covers
+        the days it did not see.</li>
+    </ul>
+
+    <h2>4. The robot it simulates</h2>
+    <h3>Mechanism: designed for the print, not for the screen</h3>
+    <p>
+      A forklift that moves up and down is not hard to make. The work was solving the problems before
+      the first print. The core lift worked on the first print and was never reprinted.
+    </p>
+    <div class="split">
+      <figure>
+        <img class="plot" src="../assets/botlab-drivetrain.jpg" alt="Labeled CAD of the drive train: servo fixed to the top frame, pinion, rack printed with the carriage, T-slot rails and forks">
+        <figcaption>One servo (Dynamixel XL330) fixed to the robot drives a 14-tooth pinion and a rack printed with the carriage: 66 mm per turn, 147 mm stroke.</figcaption>
+      </figure>
+      <figure>
+        <video src="../assets/botlab-forklift-lift.mp4" autoplay loop muted playsinline></video>
+        <figcaption>The printed forklift on the MBot.</figcaption>
+      </figure>
+    </div>
+    <ul>
+      <li><strong>Printability:</strong> rails and sliders printed lying flat so the slide runs along the
+        layer lines; T-slot rails with 0.20 mm clearance per side; no supports, overhangs of 45 degrees or
+        less. The slide worked on the first print, without a test coupon.</li>
+      <li><strong>Interference:</strong> swept the full 147 mm stroke in CAD against the forklift and the
+        MBot; caught a fork screw that would hit the pinion screws and shortened it before printing.</li>
+      <li><strong>Repeated assembly:</strong> most joints are screws into nuts in printed hex pockets, not
+        threads in plastic; mounted only to existing MBot holes, fully removable.</li>
+      <li><strong>Replaceability:</strong> one function per part. When the crate slid on the forks, I
+        measured the real slots, made the forks wider and longer, and reprinted only the 2 forks and a
+        support block.</li>
+    </ul>
+    <div class="grid2">
+      <figure>
+        <img class="plot" src="../assets/botlab-stroke.jpg" alt="Forklift at the bottom and the top of its 147 mm stroke">
+        <figcaption>Full stroke, checked for collisions in CAD before printing.</figcaption>
+      </figure>
+      <figure>
+        <img class="plot" src="../assets/botlab-exploded.jpg" alt="Exploded view of the printed forklift parts">
+        <figcaption>Exploded view of the printed parts.</figcaption>
+      </figure>
+    </div>
+    <div class="callout">
+      <strong>On the real robot:</strong> no insert or stack ever failed. In the last four days the robot
+      logged 139 fork inserts and 59 stacks; before every stack, its own camera and odometry put the
+      fork within 0.6 cm sideways of the crate below.
+    </div>
+
+    <h3>Task software</h3>
+    <div class="pipe">
+      <div><b>1. Plan</b>Pick order and an entry point per crate face. A* on the lidar map; MCL from the team.</div>
+      <div><b>2. Drive</b>My own velocity controller to the entry point, up to 0.4 m/s.</div>
+      <div><b>3. Align</b>AprilTag visual servoing: re-measure the crate, correct the map, square up.</div>
+      <div><b>4. Insert &amp; stack</b>Insert, lift, carry, stack, release, back out. Recovery and manual takeover.</div>
+    </div>
+    <p>
+      The forklift and the drive base run as one loop: the fork reports its height back, commands to the
+      servo retry when the link drops, alignment repeats until the camera says the fork is square, and
+      the robot does not drive while the fork moves. v21 ran the final: 4 of 4 crates stacked in 478.7 s.
+    </p>
+
+    <h2>What broke and how I fixed it</h2>
+    <table>
+      <tr><th>What broke</th><th>Root cause</th><th>Fix</th></tr>
+      <tr><td>A crate knocked to an angle: the robot chose a face it saw at a steep angle and aligned badly.</td>
+          <td>When two tags of the same crate were visible, the face choice did not compare how oblique they were.</td>
+          <td>Seeing two tags, take the face closer to head-on; seeing one, use that one.</td></tr>
+      <tr><td>The crate slid on the forks while driving.</td>
+          <td>Forks 15 mm wide in slots I then measured at 31 to 34 mm (the CAD said 35).</td>
+          <td>Forks 27 mm wide and 113 mm long with a tapered tip. Only the 2 forks were reprinted.</td></tr>
+      <tr><td>With the forklift on, the robot rocked forward and back.</td>
+          <td>The forklift adds weight ahead of the wheel axle, and nothing in front touched the floor.</td>
+          <td>A small round-bottom support block 1.5 mm above the floor, chosen over a full-width skid to keep friction low.</td></tr>
+    </table>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>Fit and held-out runs come from the same two days, arena and batteries.</li>
+      <li>The fitted values were picked from a small set of candidates, not a fine continuous search.</li>
+      <li>The real robot ran the final layout once, so the 45 of 50 sim success rate has no real number to check against.</li>
+      <li>The sim does not model wheel slip, motor load or lidar motion distortion.</li>
+    </ul>
+    <p class="note">Code is private (course project). The base robot kit, SLAM and MCL localization are course and team work.</p>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kaipo Wei (魏開柏)</span>
+    <span><a href="../index.html">kaipowei.github.io</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
