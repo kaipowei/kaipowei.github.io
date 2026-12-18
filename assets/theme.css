@@ -1,15 +1,26 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap");
 /* Light / dark theme switch. Dark is the default (set in each page's :root). */
 html[data-theme="light"]{
-  --bg:#FFFFFF;
-  --bg-soft:#F3F5F8;
-  --text:#1A1F26;
-  --text-soft:#57606A;
-  --line:#D8DEE4;
-  --link:#0969DA;
+  --bg:#F4F6F8;
+  --bg-soft:#FFFFFF;
+  --text:#111827;
+  --text-soft:#4B5563;
+  --line:#E1E5EB;
+  --link:#1D5FBF;
+  --accent:#1D5FBF;
   color-scheme:light;
 }
-html[data-theme="dark"]{color-scheme:dark}
-html[data-theme="light"] .topbar{background:rgba(255,255,255,.92)}
+html[data-theme="dark"]{
+  --bg:#0F1318;
+  --bg-soft:#171C23;
+  --text:#E7EBF0;
+  --text-soft:#9BA5B1;
+  --line:#2A313B;
+  --link:#6AA6F8;
+  --accent:#6AA6F8;
+  color-scheme:dark;
+}
+html[data-theme] .topbar{background:color-mix(in srgb,var(--bg) 90%,transparent)}
 html[data-theme="light"] .demo-grid .tag.bad{color:#C2412D}
 html[data-theme="light"] .demo-grid .tag.good{color:#1A7F37}
 
@@ -28,3 +39,21 @@ html[data-theme="light"] .demo-grid .tag.good{color:#1A7F37}
 html[data-theme="light"] .theme-toggle .icon-sun{display:none}
 html[data-theme="light"] .theme-toggle .icon-moon{display:block}
 @media(max-width:640px){.topbar-right{gap:12px}.theme-toggle{width:30px;height:30px}}
+
+/* Fonts: Geist for text, Geist Mono for headings, nav and labels. */
+:root{--sans:"Geist",system-ui,sans-serif;--head:"Geist Mono",ui-monospace,monospace}
+h1,h2,h3,.site-title,.topnav,.card .tag,.chips span,.card-links,.timeline .when,.skill-row .k,.sidebar h2{font-family:var(--head)}
+h1,h2,h3{letter-spacing:-.025em}
+h1{font-size:clamp(1.6rem,3.2vw,2.1rem)}
+
+/* Accents and motion (home page). */
+main h2.sec{border-bottom:none}
+main h2.sec::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--accent);margin-top:8px}
+.card{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-7px);box-shadow:0 14px 32px rgba(10,20,35,.20);border-color:var(--accent)}
+.card-media img:not(.fit),.card-media video{transition:transform .5s ease}
+.card:hover .card-media img:not(.fit),.card:hover .card-media video{transform:scale(1.05)}
+.chips span{background:color-mix(in srgb,var(--accent) 11%,transparent);border-color:transparent}
+.timeline li::before{border-color:var(--accent)}
+.timeline li.now::before{border-color:var(--accent);background:var(--accent)}
+#contact{margin-top:44px;padding:4px 28px 22px;border-radius:14px;background:color-mix(in srgb,var(--accent) 8%,var(--bg-soft))}

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kaipo Wei | Robotics @ Michigan</title>
-<meta name="description" content="Kaipo Wei, MS Robotics student at the University of Michigan focusing on autonomous vehicles and motion planning. Vehicle engineering background, FSAE, ADAS projects.">
+<meta name="description" content="Kaipo Wei, MS Robotics at the University of Michigan. Closing the sim-to-real gap for vehicles and mobile robots: simulation, system identification, vehicle dynamics, planning and control.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -97,6 +97,7 @@
   @media(max-width:640px){.cards{grid-template-columns:1fr}}
   .card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg-soft);display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
   .card:hover{transform:translateY(-2px);border-color:var(--link)}
+  .card.wide{grid-column:1/-1}
   .card-media{aspect-ratio:16/9;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
   .card-media img,.card-media video{width:100%;height:100%;display:block;object-fit:cover}
   .card-media img.fit{object-fit:contain}
@@ -116,15 +117,17 @@
   /* ---------- timeline ---------- */
   .timeline{list-style:none;margin:18px 0 0!important;position:relative;padding-left:22px}
   .timeline::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
-  .timeline li{position:relative;margin:0 0 22px!important;display:grid;grid-template-columns:1fr 120px;gap:16px;align-items:start}
-  .timeline li.noimg{grid-template-columns:1fr}
+  .timeline li{position:relative;margin:0 0 26px!important;display:grid;grid-template-columns:76px 1fr 120px;gap:18px;align-items:start}
+  .timeline li.noimg{grid-template-columns:76px 1fr}
   .timeline li::before{content:"";position:absolute;left:-22px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--text-soft)}
   .timeline li.now::before{border-color:var(--link);background:var(--link)}
   .timeline .when{font-size:.8rem;color:var(--text-soft)}
   .timeline h3{font-size:1rem;font-weight:600;color:var(--text);margin:1px 0 3px}
   .timeline p{font-size:.9rem;color:var(--text-soft);margin:0}
-  .timeline img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}
-  @media(max-width:560px){.timeline li{grid-template-columns:1fr}.timeline img{max-width:200px}}
+  .timeline img.photo{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:6px;display:block}
+  .logos{display:grid;gap:8px}
+  .logos img{display:block;width:76px;height:76px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px}
+  @media(max-width:560px){.timeline li,.timeline li.noimg{grid-template-columns:56px 1fr;gap:12px}.logos img{width:56px;height:56px;padding:5px}.timeline img.photo{grid-column:2;max-width:200px}}
 
   /* skills */
   .skill-row{padding:10px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:170px 1fr;gap:16px;font-size:.95rem}
@@ -137,6 +140,14 @@
     font-size:.85rem;color:var(--text-soft);
   }
   footer .wrap{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .side-links img.um{width:15px;height:auto;flex:none;display:block}
+  .logos img.dark{background:#0b1220}
+  .timeline img.wide{display:block;width:300px;max-width:100%;margin-top:12px;padding:9px 12px;background:#0b1220;border-radius:8px}
+  .card p.mine{color:var(--text);margin-bottom:8px}
+  .card ul.res{margin:0 0 12px 18px;font-size:.9rem;color:var(--text-soft);line-height:1.55}
+  .card ul.res li{margin:3px 0}
+  .card ul.res li::marker{color:var(--link)}
+  .card ul.res strong{color:var(--text)}
 </style>
 <meta name="darkreader-lock">
 <link rel="stylesheet" href="assets/theme.css">
@@ -150,8 +161,8 @@
     <div class="topbar-right">
       <nav class="topnav">
         <a class="hide-sm" href="#about">About</a>
-        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
         <a href="assets/cv.pdf">CV</a>
         <a href="#contact">Contact</a>
       </nav>
@@ -171,14 +182,14 @@
          onerror="this.style.display='none'">
     <h2>Kaipo Wei</h2>
     <div class="cn">魏開柏</div>
-    <p class="bio">MS Robotics student and research assistant at the University of Michigan. Autonomous vehicles &amp; motion planning.</p>
+    <p class="bio">MS Robotics student and research assistant at the University of Michigan. Sim-to-real, vehicle dynamics and autonomy.</p>
     <ul class="side-links">
       <li>
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
         Ann Arbor, MI
       </li>
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/></svg>
+        <img class="um" src="assets/logos/umich.svg" alt="">
         <a href="https://robotics.umich.edu" target="_blank" rel="noopener">University of Michigan</a>
       </li>
       <li>
@@ -200,103 +211,44 @@
   <main>
 
     <section id="about">
-      <h1>From vehicle dynamics to autonomous driving</h1>
+      <h1>Closing the sim-to-real gap for vehicles and mobile robots</h1>
       <p>
-        MS Robotics student and research assistant at the <a href="https://umich.edu" target="_blank" rel="noopener">University of Michigan</a>
-        (Mobility Transformation Lab, F1TENTH sim-to-real). I came from vehicle engineering: FSAE, FEA, and now
-        planning, perception and manipulation software.
-      </p>
-      <p class="soft">
-        B.S. in <a href="https://ve.ntut.edu.tw/" target="_blank" rel="noopener">Vehicle Engineering</a>, NTUT (GPA 3.61/4.0).
-        Internships at Foxconn's commercial EV division and iPE. Long term: R&amp;D at the intersection of vehicle dynamics and autonomy.
+        I build a model, check it against data from the real machine, and fix it until it works on
+        hardware. MS Robotics at the <a href="https://umich.edu" target="_blank" rel="noopener">University of Michigan</a>,
+        research assistant at the Mobility Transformation Lab, with a vehicle engineering background.
       </p>
     </section>
-
-
-    <section id="experience">
-      <h2 class="sec">Experience</h2>
-      <ul class="timeline">
-        <li class="now noimg">
-          <div>
-            <div class="when">Sep 2026 to now</div>
-            <h3>Research Assistant, Mobility Transformation Lab, University of Michigan</h3>
-            <p>Co-developing a ROS 2 node that runs a pretrained End2Race GRU policy on a 1/12-scale Jetson race car.
-              Found and fixed LiDAR scan order and steering sign with a Docker rosbag-replay harness
-              (steering-to-open-side correlation &minus;0.23 &rarr; +0.91). PI: Prof. Henry Liu.</p>
-          </div>
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Aug 2026</div>
-            <h3>M.S. Robotics, University of Michigan</h3>
-            <p>Expected May 2028.</p>
-          </div>
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Feb 2026</div>
-            <h3>B.S. Vehicle Engineering, National Taipei University of Technology</h3>
-            <p>GPA 3.61/4.0. Vehicle dynamics, automatic control.</p>
-          </div>
-        </li>
-        <li>
-          <div>
-            <div class="when">Jul to Aug 2024</div>
-            <h3>Intern, iPE (Wheels)</h3>
-            <p>Magnesium-alloy wheel R&amp;D for the Porsche GT3RS. Redesigned the production workflow (+16% efficiency).</p>
-          </div>
-          <img src="assets/ipe-wheels-new.png" alt="Magnesium alloy wheels" onerror="this.style.display='none'">
-        </li>
-        <li>
-          <div>
-            <div class="when">Jul to Aug 2023</div>
-            <h3>Vehicle Integration Intern, Foxconn Center of Commercial Electric Vehicles</h3>
-            <p>Cockpit-ergonomics proposals for the electric van Model N (2 adopted), with the ADAS, chassis and human-factors teams
-              (<a href="https://www.youtube.com/watch?v=zvPJuWKjSls" target="_blank" rel="noopener">video</a>).</p>
-          </div>
-          <img src="assets/foxconn-model-n.jpg" alt="Foxconn Model N electric van" onerror="this.style.display='none'">
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Oct 2022 to Jul 2023</div>
-            <h3>Chassis Team Member, Taipei Tech Racing (Formula Student)</h3>
-            <p>Drivetrain and suspension for TTR7. 2nd place at Formula Student Taiwan 2023.</p>
-          </div>
-        </li>
-        <li class="noimg">
-          <div>
-            <div class="when">Jul to Aug 2022</div>
-            <h3>Automotive Repair Apprentice</h3>
-            <p>Where it started: hands-on engine diagnosis and repair.</p>
-          </div>
-        </li>
-      </ul>
-    </section>
-
 
     <section id="projects">
-      <h2 class="sec">Projects</h2>
+      <h2 class="sec">Selected work</h2>
       <div class="cards">
 
-        <article class="card">
+        <article class="card wide">
           <div class="card-media"><video class="hover-play" src="assets/botlab-card.mp4" loop muted playsinline preload="metadata"></video></div>
           <div class="card-body">
             <div class="tag">Simulation &amp; sim-to-real &middot; 2026</div>
             <h3><a href="projects/botlab-forklift.html">ROB 550 Botlab: Sim-to-Real for a Forklift Robot</a></h3>
-            <p>A MuJoCo sim running the real robot software tested every version first, then got closer to the real robot with SysID and domain randomization from two papers. Mechanism and task software also mine.</p>
-            <div class="chips"><span>5.7x smaller sim gap</span><span>~1,000 sim runs</span><span>4/4 in the final</span></div>
+            <p>A small robot has 10 minutes to find, lift and stack 4 pairs of crates on its own.</p>
+            <p class="mine"><strong>My part:</strong> fork mechanism, MuJoCo simulator, competition software.</p>
+            <ul class="res">
+              <li><strong>4 of 4 pairs stacked</strong> in the final; our team had the top total score of 23 teams</li>
+              <li>About <strong>115 full runs per hour</strong> in simulation; one real run takes 8 to 10 minutes</li>
+              <li>After the match, fitting the simulator to real logs took its alignment failures from <strong>20% to 0%</strong>, the same as the real robot</li>
+            </ul>
             <div class="card-links"><a href="projects/botlab-forklift.html">Write-up &rarr;</a></div>
           </div>
         </article>
 
         <article class="card">
-          <div class="card-media"><video class="hover-play" src="assets/armlab-event4.mp4" loop muted playsinline preload="metadata"></video></div>
+          <div class="card-media"><img src="assets/mtl-racecar.jpg" alt="The 1/12-scale research race car with LiDAR, camera and Jetson computer" style="object-position:50% 68%"></div>
           <div class="card-body">
-            <div class="tag">Manipulation &amp; perception &middot; 2026</div>
-            <h3><a href="projects/armlab.html">ROB 550 Armlab: Vision-Guided 6-DOF Arm</a></h3>
-            <p>A Lite 6 arm that sees, grasps and stacks colored blocks. Team of 4.</p>
-            <div class="chips"><span>15-block tower</span><span>26/26 colors</span><span>4/4 events</span></div>
-            <div class="card-links"><a href="projects/armlab.html">Write-up &rarr;</a></div>
+            <div class="tag">Research &middot; sim-to-real racing &middot; 2026 to now</div>
+            <h3>End-to-End LiDAR Racing on a 1/12-Scale Car (MTL)</h3>
+            <p>Driving policies trained in simulation often fail on a real car, which steers and responds differently.</p>
+            <p class="mine"><strong>My part:</strong> measured steering and delays from driving logs, put them into the simulator, retrained the policy; co-developed the ROS 2 node on the car's Jetson.</p>
+            <ul class="res">
+              <li>Status: works in simulation, on-car test next</li>
+            </ul>
           </div>
         </article>
 
@@ -305,13 +257,39 @@
           <div class="card-body">
             <div class="tag">Planning, controls &amp; perception &middot; 2026</div>
             <h3><a href="projects/friction-aware-planner.html">Friction-Aware Planning &amp; Perception for AVs</a></h3>
-            <p>Limits planned speed by the tire friction circle and estimates road friction live. C++17/CUDA LiDAR stack in Gazebo.</p>
-            <div class="chips"><span>36/36 success</span><span>20.4 &rarr; 0.34 m error</span><span>4.5x GPU speedup</span></div>
+            <p>A planner that ignores tire grip leaves the path on icy roads.</p>
+            <p class="mine"><strong>My part:</strong> grip-limited speed planning, live friction estimate, C++/CUDA LiDAR processing.</p>
+            <ul class="res">
+              <li><strong>36 of 36</strong> simulation runs succeed; without grip limits, 22 of 36</li>
+              <li>Worst tracking error cut from <strong>20.4 m to 0.34 m</strong></li>
+              <li>Point-cloud filtering <strong>4.5x faster</strong> on GPU than CPU at 1M points</li>
+            </ul>
             <div class="card-links">
               <a href="projects/friction-aware-planner.html">Write-up &rarr;</a>
               <a href="https://github.com/kaipowei/friction-aware-adaptive-motion-planner-ros2" target="_blank" rel="noopener">Planner code</a>
               <a href="https://github.com/kaipowei/av-perception-localization-stack" target="_blank" rel="noopener">Perception code</a>
             </div>
+          </div>
+        </article>
+
+      </div>
+
+      <h2 class="sec">More projects</h2>
+      <div class="cards">
+
+        <article class="card">
+          <div class="card-media"><video class="hover-play" src="assets/armlab-event4.mp4" loop muted playsinline preload="metadata"></video></div>
+          <div class="card-body">
+            <div class="tag">Manipulation &amp; perception &middot; 2026</div>
+            <h3><a href="projects/armlab.html">ROB 550 Armlab: Vision-Guided 6-DOF Arm</a></h3>
+            <p>A Lite 6 arm that sees, grasps and stacks colored blocks. Team of 4.</p>
+            <p class="mine"><strong>My part:</strong> software for 3 of the 4 competition events.</p>
+            <ul class="res">
+              <li>Built a tower <strong>15 blocks</strong> high within the 10-minute limit</li>
+              <li>Recognized the color of all <strong>26 test blocks</strong></li>
+              <li>Completed all 4 competition events</li>
+            </ul>
+            <div class="card-links"><a href="projects/armlab.html">Write-up &rarr;</a></div>
           </div>
         </article>
 
@@ -321,7 +299,10 @@
             <div class="tag">Deep learning &middot; 2025</div>
             <h3><a href="projects/aicup.html">Cardiac CT Segmentation &amp; Detection, AI CUP 2025</a></h3>
             <p>MONAI 3D UNet heart segmentation and YOLOv12 aortic-valve detection.</p>
-            <div class="chips"><span>0.744 UNet3D</span><span>0.940 YOLOv12</span></div>
+            <p class="mine"><strong>My part:</strong> the whole pipeline, solo.</p>
+            <ul class="res">
+              <li>Overlap with the true region (Dice, 1.0 is perfect): <strong>0.744</strong> for the heart, <strong>0.940</strong> for the valve</li>
+            </ul>
             <div class="card-links"><a href="projects/aicup.html">Write-up &rarr;</a></div>
           </div>
         </article>
@@ -332,7 +313,9 @@
             <div class="tag">CAE / fatigue &middot; 2023 to 2024</div>
             <h3>Scooter Frame Fatigue Analysis &amp; Optimization</h3>
             <p>Led 4 people from road test to FEA to a fix. 2nd place, department capstone competition.</p>
-            <div class="chips"><span>+339% fatigue life</span><span>3,093 &rarr; 13,582 cycles</span></div>
+            <ul class="res">
+              <li>The redesigned frame lasts <strong>4.4x more load cycles</strong> before cracking in fatigue analysis (3,093 to 13,582)</li>
+            </ul>
           </div>
         </article>
 
@@ -347,32 +330,84 @@
           </div>
         </article>
 
-        <article class="card">
-          <div class="card-media flowbox"><div class="flow"><span>Daily news</span>&rarr;<span>LLM drafts questions</span>&rarr;<span>Teacher approves</span>&rarr;<span>LINE chat</span></div></div>
-          <div class="card-body">
-            <div class="tag">LLM / cloud automation &middot; 2026</div>
-            <h3>AI Quiz Pipeline for a High School Physics Teacher</h3>
-            <p>Turns daily physics news into exam questions, delivered over chat. Run by the teacher on their own. Source is private.</p>
-            <div class="chips"><span>In daily use since mid-2026</span></div>
-          </div>
-        </article>
-
       </div>
+    </section>
+
+
+    <section id="experience">
+      <h2 class="sec">Experience</h2>
+      <ul class="timeline">
+        <li class="now noimg">
+          <div class="logos"><img class="dark" src="assets/logos/mtl.png" alt="Mobility Transformation Lab logo"></div>
+          <div>
+            <div class="when">Sep 2026 to now</div>
+            <h3>Research Assistant, Mobility Transformation Lab, University of Michigan</h3>
+            <p>Sim-to-real for an end-to-end LiDAR racing policy on a 1/12-scale Jetson race car. Co-developed
+              the ROS 2 deployment node and debugged it with Docker rosbag replay; identified the real car's
+              steering gain, actuation delays and top speed from driving logs; updated F1TENTH Gym with them and
+              retrained the policy by behavior cloning (evaluated in sim, on-car test next). PI: Prof. Henry Liu.</p>
+            <img class="wide" src="assets/logos/umtri.svg" alt="University of Michigan Transportation Research Institute">
+          </div>
+        </li>
+        <li class="noimg">
+          <div class="logos"><img src="assets/logos/umich.svg" alt="University of Michigan logo"></div>
+          <div>
+            <div class="when">Aug 2026</div>
+            <h3>M.S. Robotics, University of Michigan</h3>
+            <p>Expected May 2028.</p>
+          </div>
+        </li>
+        <li class="noimg">
+          <div class="logos"><img src="assets/logos/ntut.svg" alt="National Taipei University of Technology seal"></div>
+          <div>
+            <div class="when">Feb 2026</div>
+            <h3>B.S. Vehicle Engineering, National Taipei University of Technology</h3>
+            <p>Vehicle dynamics, automatic control.</p>
+          </div>
+        </li>
+        <li>
+          <div class="logos"><img class="dark" src="assets/logos/ipe.png" alt="iPE logo"></div>
+          <div>
+            <div class="when">Jul to Aug 2024</div>
+            <h3>Intern, iPE (Wheels)</h3>
+            <p>Magnesium-alloy wheel R&amp;D for the Porsche GT3RS. Redesigned the production workflow (+16% efficiency).</p>
+          </div>
+          <img class="photo" src="assets/ipe-wheels-new.png" alt="Magnesium alloy wheels" onerror="this.style.display='none'">
+        </li>
+        <li>
+          <div class="logos"><img class="dark" src="assets/logos/foxconn.svg" alt="Foxconn logo"></div>
+          <div>
+            <div class="when">Jul to Aug 2023</div>
+            <h3>Vehicle Integration Intern, Foxconn Center of Commercial Electric Vehicles</h3>
+            <p>Cockpit-ergonomics proposals for the electric van Model N (2 adopted), with the ADAS, chassis and human-factors teams
+              (<a href="https://www.youtube.com/watch?v=zvPJuWKjSls" target="_blank" rel="noopener">video</a>).</p>
+          </div>
+          <img class="photo" src="assets/foxconn-model-n.jpg" alt="Foxconn Model N electric van" onerror="this.style.display='none'">
+        </li>
+        <li class="noimg">
+          <div class="logos"><img src="assets/logos/ttr.png" alt="Taipei Tech Racing logo"></div>
+          <div>
+            <div class="when">Oct 2022 to Jul 2023</div>
+            <h3>Chassis Team Member, Taipei Tech Racing (Formula Student)</h3>
+            <p>Drivetrain and suspension for TTR7. 2nd place at Formula Student Taiwan 2023.</p>
+          </div>
+        </li>
+      </ul>
     </section>
 
 
     <section id="skills">
       <h2 class="sec">Skills</h2>
-      <div class="skill-row"><div class="k">Programming</div><div>Python, C++, CUDA, Git, Pytest, SQL</div></div>
-      <div class="skill-row"><div class="k">Robotics / autonomy</div><div>ROS2 (rclpy, rclcpp), motion planning (Hybrid-A*, Pure Pursuit, Stanley, MPC), state estimation (EKF, ICP), kinematics (FK/IK), camera calibration (AprilTag), Gazebo, RViz, PCL</div></div>
-      <div class="skill-row"><div class="k">ML / computer vision</div><div>PyTorch, OpenCV, MONAI, Ultralytics YOLO, MATLAB, Simulink</div></div>
-      <div class="skill-row"><div class="k">Vehicle dynamics &amp; CAE</div><div>CarSim, BikeSim, tire modeling, SolidWorks, Altair HyperWorks</div></div>
+      <div class="skill-row"><div class="k">Simulation &amp; sim-to-real</div><div>MuJoCo, F1TENTH Gym, Gazebo, system identification, domain randomization, rosbag replay</div></div>
+      <div class="skill-row"><div class="k">Robotics / autonomy</div><div>ROS2 (rclpy, rclcpp), motion planning (Hybrid-A*, Pure Pursuit, Stanley, MPC), state estimation (EKF, ICP), kinematics (FK/IK), camera calibration (AprilTag), RViz, PCL</div></div>
+      <div class="skill-row"><div class="k">Vehicle dynamics &amp; CAE</div><div>Tire modeling, CarSim, BikeSim, SolidWorks, Altair HyperWorks, 3D printing design</div></div>
+      <div class="skill-row"><div class="k">Programming &amp; ML</div><div>Python, C++, CUDA, Git, Pytest, SQL, PyTorch, OpenCV, MONAI, Ultralytics YOLO, MATLAB, Simulink</div></div>
     </section>
 
 
     <section id="contact">
       <h2 class="sec">Contact</h2>
-      <p>Open to ADAS / autonomy internships for Summer 2027. If you're working on
+      <p>Open to autonomy and robotics internships for Summer 2027. If you're working on
       autonomous vehicles, vehicle dynamics, or motion planning, I'd love to talk.</p>
       <p>
         <a href="mailto:kaipowei@umich.edu">kaipowei@umich.edu</a> ·
@@ -392,15 +427,15 @@
 </footer>
 
 <script>
-  // Project card videos: play on hover. On touch screens, just autoplay.
-  var noHover = window.matchMedia('(hover: none)').matches;
+  // Project card videos: play while on screen, pause when scrolled away.
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var seen = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting) e.target.play().catch(function(){}); else e.target.pause();
+    });
+  }, {threshold: .4});
   document.querySelectorAll('video.hover-play').forEach(function(v){
-    if (calm) return;
-    if (noHover){ v.autoplay = true; v.play(); return; }
-    var card = v.closest('.card');
-    card.addEventListener('mouseenter', function(){ v.play(); });
-    card.addEventListener('mouseleave', function(){ v.pause(); });
+    if (calm) v.controls = true; else seen.observe(v);
   });
 </script>
 

@@ -120,9 +120,9 @@
     </p>
 
     <div class="metrics">
-      <div class="metric"><div class="num">36/36</div><div class="lbl">Friction-aware success, vs 22/36 naive</div></div>
-      <div class="metric"><div class="num">0.34m</div><div class="lbl">Worst-case RMSE, vs 20.37m naive</div></div>
-      <div class="metric"><div class="num">0.004m</div><div class="lbl">Stage 2 RMSE std across 36 runs</div></div>
+      <div class="metric"><div class="num">36/36</div><div class="lbl">Simulation runs completed with grip limits (22/36 without them)</div></div>
+      <div class="metric"><div class="num">0.34 m</div><div class="lbl">Worst tracking error, how far the car strays from the path (20.37 m without grip limits)</div></div>
+      <div class="metric"><div class="num">0.004 m</div><div class="lbl">Spread of the adaptive planner&#39;s tracking error across 12 speed and ice conditions</div></div>
     </div>
 
     <div class="demo-grid">
@@ -241,14 +241,14 @@
       <figcaption>36-run sweep (4 speeds × 3 icy-patch severities × {naive, Stage 1, Stage 2}). Stage 2's tracking error barely moves across the whole grid.</figcaption>
     </figure>
     <table>
-      <tr><th></th><th>Mean RMSE</th><th>Std across 12 conditions</th></tr>
+      <tr><th></th><th>Mean tracking error (RMSE)</th><th>Std across 12 conditions</th></tr>
       <tr><td>Naive</td><td>0.44 m</td><td>0.37 m</td></tr>
       <tr><td>Stage 1 (fixed mu, wrong on ice)</td><td>0.27 m</td><td>0.13 m</td></tr>
       <tr><td>Stage 2 (EKF-adaptive)</td><td>0.15 m</td><td><strong>0.004 m</strong></td></tr>
     </table>
     <p>
       Given a sudden step in true road mu (0.9 → 0.2, simulating hitting ice),
-      <code>mu_hat</code> tracks it to within 0.015 in about 0.02s — well inside the
+      <code>mu_hat</code>, the estimated friction coefficient, tracks it to within 0.015 in about 0.02s — well inside the
       0.3s target I set. Live over ROS2, the same pattern holds: all 7 nodes start
       clean, 2 replans trigger as the vehicle enters the icy patch, and
       <code>mu_hat</code> corrects from the initial 0.9 assumption down to ~0.3–0.46.
@@ -263,7 +263,7 @@
     </p>
     <ul>
       <li><strong>LiDAR perception:</strong> a custom C++17/CUDA voxel-grid downsampler and a RANSAC ground-segmentation plus Euclidean-clustering pipeline. The GPU version is 4.5x faster than the CPU one at 1M points (and slower below roughly 100k), and the segmentation step removed 5 of 7 false-positive detections without losing a true obstacle.</li>
-      <li><strong>Localization:</strong> a LiDAR/IMU EKF, with a 17% error reduction.</li>
+      <li><strong>Localization:</strong> a LiDAR/IMU EKF. Over a 42 m loop, adding the IMU cut position error from 0.53 m (LiDAR scan matching alone) to 0.44 m.</li>
       <li><strong>Closed loop:</strong> in simulation the vehicle reaches a goal 6 m away autonomously in 13.5 s.</li>
     </ul>
 

@@ -110,10 +110,10 @@
     </p>
 
     <div class="metrics">
-      <div class="metric"><div class="num">5.7x</div><div class="lbl">Smaller sim-to-real gap on held-out runs</div></div>
-      <div class="metric"><div class="num">~1,000</div><div class="lbl">Sim runs vs 38 real full runs, final week</div></div>
-      <div class="metric"><div class="num">4/4</div><div class="lbl">Crates stacked in the final, 479 of 600 s</div></div>
-      <div class="metric"><div class="num">0</div><div class="lbl">Failed inserts or stacks on the real robot</div></div>
+      <div class="metric"><div class="num">20% &rarr; 0%</div><div class="lbl">Alignment failures in sim after fitting it to real logs (real robot: 0%)</div></div>
+      <div class="metric"><div class="num">~1,000</div><div class="lbl">Simulation runs in the final week, next to 38 on the real robot</div></div>
+      <div class="metric"><div class="num">4/4</div><div class="lbl">Crate pairs stacked in the final, in 479 of the 600 seconds allowed</div></div>
+      <div class="metric"><div class="num">0</div><div class="lbl">Missed fork insertions or dropped stacks on the real robot</div></div>
     </div>
 
     <figure>
@@ -180,7 +180,7 @@
 
     <table>
       <tr><th>On held-out real runs</th><th>Real</th><th>Hand-calibrated</th><th>Fitted</th></tr>
-      <tr><td>Sim-to-real loss (lower is better)</td><td class="n">0</td><td class="n">7.56</td><td class="n"><b>1.32</b></td></tr>
+      <tr><td>Mismatch score: difference from the real robot over alignment rounds, alignment failures and camera angle error near and far (0 = same)</td><td class="n">0</td><td class="n">7.56</td><td class="n"><b>1.32</b></td></tr>
       <tr><td>Far-range tag angle error</td><td class="n">2.5&deg;</td><td class="n">6.1&deg;</td><td class="n"><b>2.55&deg;</b></td></tr>
       <tr><td>Align failures</td><td class="n">0%</td><td class="n">20%</td><td class="n"><b>0%</b></td></tr>
       <tr><td>Heading error after a turn</td><td class="n">0.7&deg;</td><td class="n">1.6&deg;</td><td class="n"><b>0.8&deg;</b></td></tr>
@@ -271,6 +271,11 @@
           <td>The forklift adds weight ahead of the wheel axle, and nothing in front touched the floor.</td>
           <td>A small round-bottom support block 1.5 mm above the floor, chosen over a full-width skid to keep friction low.</td></tr>
     </table>
+
+    <figure>
+      <img src="../assets/botlab-team.jpg" alt="Team 5 holding their four MBots after the competition; the middle robot carries a crate on its forklift">
+      <figcaption>Team 5 after the competition.</figcaption>
+    </figure>
 
     <h2>Limits</h2>
     <ul>
